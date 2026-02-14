@@ -1,0 +1,60 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/chat_storage
+    username: postgres
+    password: postgres
+    hikari:
+      connection-timeout: 5000
+  security:
+    debug: true
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+  session:
+    store-type: redis
+  cache:
+    type: redis
+  redis:
+    host: localhost
+    port: 6379
+
+##  cloud:
+##    gateway:
+#      mvc:  # <--- CRITICAL: Routes must be under 'mvc' for Spring Boot Starter Web
+#        routes:
+#          - id: chat-service
+#            uri: http://localhost:8081
+#            predicates:
+#              - Path=/v1/**
+#          - id: health-check
+#            uri: http://localhost:8081
+#            predicates:
+#              - Path=/health#
+
+rate:
+  limits:
+    window: 20  # Time window in seconds (e.g., 60 seconds)
+    limit: 2    # Number of requests allowed in the time window (e.g., 100 requests per minute)
+
+server:
+  port: 8080
+  address: 0.0.0.0
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    root: INFO
+
+app:
+  api-key: ${API_KEY}
+

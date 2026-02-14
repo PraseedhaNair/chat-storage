@@ -1,0 +1,214 @@
+{
+  "info": {
+    "_postman_id": "78a34557-1521-4c23-beda-eb29a1306880",
+    "name": "XDigit",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "12206305"
+  },
+  "item": [
+    {
+      "name": "PostMessages",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "123456"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"sessionId\": \"325e1543-86e6-4643-847a-f6b69e544feb\",\r\n    \"sender\": \"USER\",\r\n    \"messageContent\": \"T66\",\r\n    \"retrievedContext\": \"R66\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/v1/messages",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "v1",
+            "messages"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST http://localhost:8081/v1/messages/ \\\r\n  -H \"Content-Type: application/json\" \\\r\n  -H \"x-api-key: 123456\" \\\r\n  -d '{\r\n        \"sessionId\": \"f47ac10b-58cc-4372-a567-0e02b2c3d479\",\r\n        \"sender\": \"USER\",\r\n        \"messageContent\": \"Hello AI, how are you?\",\r\n        \"retrievedContext\": \"Previous chat context here\"\r\n      }'\r\n"
+      },
+      "response": []
+    },
+    {
+      "name": "Create Session",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "123456"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n        \"userId\": \"APIUSER\",\r\n        \"name\": \"Demo\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/v1/sessions",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "v1",
+            "sessions"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST https://nonirrigable-unprecociously-cristobal.ngrok-free.dev/v1/sessions \\\r\n  -H \"Content-Type: application/json\" \\\r\n  -H \"x-api-key: 123456\" \\\r\n  -d '{\r\n        \"userId\": \"user123\",\r\n        \"name\": \"Demo Session\"\r\n      }'\r\n"
+      },
+      "response": []
+    },
+    {
+      "name": "GetMessagesBySessionId",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-KEY",
+            "value": "123456"
+          }
+        ],
+        "url": {
+          "raw": "http:/localhost:8081/v1/messages/3c7dd117-9088-432a-8bfa-5a53c1d427e1?page=0&size=4",
+          "host": [
+            "http"
+          ],
+          "port": "",
+          "path": [
+            "localhost:8081",
+            "v1",
+            "messages",
+            "3c7dd117-9088-432a-8bfa-5a53c1d427e1"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "0"
+            },
+            {
+              "key": "size",
+              "value": "4"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl -X GET \"https://nonirrigable-unprecociously-cristobal.ngrok-free.dev/v1/messages/f47ac10b-58cc-4372-a567-0e02b2c3d479?page=0&size=10\" \\\r\n  -H \"x-api-key: 123456\"\r\n"
+      },
+      "response": []
+    },
+    {
+      "name": "RenameSession",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Updated Chat Session7\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/v1/sessions/79acaeaf-eb02-4a04-8012-d6c7f39a442d/rename",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "v1",
+            "sessions",
+            "79acaeaf-eb02-4a04-8012-d6c7f39a442d",
+            "rename"
+          ]
+        },
+        "description": "Generated from cURL: curl -X PATCH \\\r\n  https://nonirrigable-unprecociously-cristobal.ngrok-free.dev/v1/sessions/3c7dd117-9088-432a-8bfa-5a53c1d427e1/rename \\\r\n  -H \"Content-Type: application/json\" \\\r\n  -d '{\"name\": \"Updated Chat Session\"}'\r\n"
+      },
+      "response": []
+    },
+    {
+      "name": "MarkFavourite",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/v1/sessions/3c7dd117-9088-432a-8bfa-5a53c1d427e1/favorite?fav=true",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "v1",
+            "sessions",
+            "3c7dd117-9088-432a-8bfa-5a53c1d427e1",
+            "favorite"
+          ],
+          "query": [
+            {
+              "key": "fav",
+              "value": "true"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl -X PATCH \\\r\n  \"https://nonirrigable-unprecociously-cristobal.ngrok-free.dev/v1/sessions/3c7dd117-9088-432a-8bfa-5a53c1d427e1/favorite?fav=true\"\r\n"
+      },
+      "response": []
+    },
+    {
+      "name": "DeleteSession",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://nonirrigable-unprecociously-cristobal.ngrok-free.dev/v1/sessions/06bb4e79-8e91-4495-9dbd-104670aa5f0f",
+          "protocol": "https",
+          "host": [
+            "nonirrigable-unprecociously-cristobal",
+            "ngrok-free",
+            "dev"
+          ],
+          "path": [
+            "v1",
+            "sessions",
+            "06bb4e79-8e91-4495-9dbd-104670aa5f0f"
+          ]
+        },
+        "description": "Generated from cURL: curl -X DELETE \\\r\n  https://nonirrigable-unprecociously-cristobal.ngrok-free.dev/v1/sessions/3c7dd117-9088-432a-8bfa-5a53c1d427e1\r\n"
+      },
+      "response": []
+    }
+  ]
+}
